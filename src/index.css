@@ -208,6 +208,7 @@ p {
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr) auto;
   align-items: center;
+  justify-items: center;
   padding: 44px clamp(28px, 7vw, 112px) 24px;
 }
 .login-mobile-brand {

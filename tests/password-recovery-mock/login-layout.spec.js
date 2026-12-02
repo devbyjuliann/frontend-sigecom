@@ -1,8 +1,18 @@
 import { expect, test } from "@playwright/test";
 
 const centeredViewports = [
+  { name: "portatil", width: 1366, height: 768 },
+  { name: "escritorio grande", width: 1920, height: 1080 },
+  { name: "escritorio extra grande", width: 2560, height: 1440 },
   { name: "escritorio", width: 1440, height: 900 },
-  { name: "portatil", width: 1280, height: 720 },
+  { name: "portatil compacto", width: 1280, height: 720 },
+  { name: "tableta", width: 768, height: 1024 },
+  { name: "movil", width: 390, height: 844 },
+];
+const horizontalCenterViewports = [
+  { name: "portatil ancho", width: 1366, height: 768 },
+  { name: "escritorio grande", width: 1920, height: 1080 },
+  { name: "escritorio extra grande", width: 2560, height: 1440 },
   { name: "tableta", width: 768, height: 1024 },
   { name: "movil", width: 390, height: 844 },
 ];
@@ -51,12 +61,28 @@ async function getLoginLayoutMetrics(page) {
     return {
       blockCenter: (blockTop + blockBottom) / 2,
       availableCenter: (availableTop + availableBottom) / 2,
+      panelCenter: (panelBounds.left + panelBounds.right) / 2,
+      formCenter: (formBounds.left + formBounds.right) / 2,
       scrollWidth: document.documentElement.scrollWidth,
       bodyScrollWidth: document.body.scrollWidth,
       viewportWidth: window.innerWidth,
       scrollHeight: document.documentElement.scrollHeight,
       viewportHeight: window.innerHeight,
     };
+  });
+}
+
+for (const viewport of horizontalCenterViewports) {
+  test(`centra horizontalmente el formulario en ${viewport.name}`, async ({
+    page,
+  }) => {
+    await openLogin(page, viewport);
+
+    const metrics = await getLoginLayoutMetrics(page);
+
+    expect(
+      Math.abs(metrics.formCenter - metrics.panelCenter),
+    ).toBeLessThanOrEqual(1);
   });
 }
 
